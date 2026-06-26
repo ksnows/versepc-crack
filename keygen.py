@@ -147,38 +147,16 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    if args.get("auto"):
-        machine_id = get_machine_id()
-        print("Current Machine ID:", machine_id)
-        result = generate_activation_code(
-            machine_id,
-            args["type"],
-            args["version"],
-            args["hash_len"],
-        )
-        print("Generated:", json.dumps(result, ensure_ascii=False))
-        return 0
-
-    if "machine_id" in args:
-        try:
-            print(json.dumps(
-                generate_activation_code(
-                    args["machine_id"],
-                    args["type"],
-                    args["version"],
-                    args["hash_len"],
-                ),
-                indent=2,
-                ensure_ascii=False,
-            ))
-            return 0
-        except Exception as e:
-            print("Error:", str(e), file=sys.stderr)
-            return 1
-
-    print("Usage:")
-    print("  python3 keygen.py <machineId> permanent|single [version] [hashLen]")
-    print("  python3 keygen.py --auto [permanent|single] [version] [hashLen]")
+    machine_id = get_machine_id()
+    print("全自动解开豆杰老师的金库!")
+    print("当前机器码:", machine_id)
+    result = generate_activation_code(
+        machine_id,
+        args["type"],
+        args["version"],
+        args["hash_len"],
+    )
+    print("你的专属永久密钥:", result.get("code"))
     return 0
 
 
